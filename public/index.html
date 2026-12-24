@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AskPDF — Chat with your PDF</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" />
+              <path d="M14 2v5h5" />
+              <path d="M9 13h6M9 17h4" />
+            </svg>
+          </div>
+          <div class="brand-title">AskPDF</div>
+        </div>
+
+        <!-- Upload PDF -->
+        <label class="dropzone" id="dropzone" for="pdfInput">
+          <input type="file" id="pdfInput" accept=".pdf,application/pdf" hidden />
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M12 16V4m0 0-4 4m4-4 4 4" />
+              <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+          </div>
+          <div class="dropzone-title" id="dropzoneTitle">Upload PDF</div>
+          <div class="dropzone-subtitle" id="dropzoneSubtitle">
+            Drag &amp; drop or click to choose a file
+          </div>
+        </label>
+
+        <!-- Uploaded PDFs -->
+        <section class="docs-section">
+          <div class="section-header">
+            <h2>Your PDFs</h2>
+            <span class="count-pill" id="docCount">0</span>
+          </div>
+
+          <button class="doc-item active" id="allDocsBtn" type="button" hidden>
+            <div class="doc-item-main">
+              <div class="doc-name">All PDFs</div>
+              <div class="doc-meta">Search across every uploaded file</div>
+            </div>
+          </button>
+
+          <div class="doc-list" id="docList"></div>
+          <div class="empty-docs" id="emptyDocs">
+            No PDFs uploaded yet.
+          </div>
+        </section>
+      </aside>
+
+      <!-- Main Chat Area -->
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn mobile-menu-btn" id="menuBtn" aria-label="Open sidebar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <div class="scope-title" id="scopeText">All PDFs</div>
+          </div>
+
+          <button class="btn-ghost" id="clearChatBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14" />
+            </svg>
+            <span>Clear chat</span>
+          </button>
+        </header>
+
+        <section class="chat-feed" id="chatFeed">
+          <div class="welcome" id="welcomeState">
+            <div class="welcome-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" />
+                <path d="M14 2v5h5" />
+                <path d="M9 13h6M9 17h4" />
+              </svg>
+            </div>
+            <h1 id="welcomeTitle">Upload a PDF to get started</h1>
+            <p id="welcomeDesc">
+              Upload any PDF from the left sidebar, then ask questions and get instant answers
+              with page references.
+            </p>
+
+            <button class="btn-primary upload-cta" id="welcomeUploadBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 16V4m0 0-4 4m4-4 4 4" />
+                <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+              <span>Choose a PDF</span>
+            </button>
+
+            <div class="starter-row" id="starterRow" hidden>
+              <button
+                class="starter-chip"
+                type="button"
+                data-question="Summarize this document in a few bullet points."
+              >
+                Summarize this document
+              </button>
+              <button
+                class="starter-chip"
+                type="button"
+                data-question="What are the most important points in this PDF?"
+              >
+                Key points
+              </button>
+              <button
+                class="starter-chip"
+                type="button"
+                data-question="List any important dates, numbers, or rules mentioned."
+              >
+                Important details
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <footer class="composer-wrap">
+          <form class="composer" id="chatForm">
+            <textarea
+              id="questionInput"
+              rows="1"
+              placeholder="Ask a question about your PDF..."
+              autocomplete="off"
+            ></textarea>
+            <div class="composer-actions">
+              <button
+                class="btn-stop"
+                id="stopBtn"
+                type="button"
+                hidden
+                aria-label="Stop"
+              >
+                <span class="stop-square"></span>
+                <span>Stop</span>
+              </button>
+              <button class="btn-send" id="sendBtn" type="submit" aria-label="Send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14m0 0-6-6m6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </form>
+        </footer>
+      </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
